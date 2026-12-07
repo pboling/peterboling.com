@@ -1,7 +1,7 @@
 @import "./projects.css";
 :root {
   /* Dark theme (the profile palette) */
-  color-scheme: dark;
+  color-scheme: light dark;
   --body-background: #0a1011;
   --body-color: #cfd8d4;
   --heading-color: #f4efe4;
@@ -33,6 +33,37 @@
   --badge-generic-bg: #271a3a;
   --badge-generic-border: #7e57c2;
   --badge-generic-color: #cdb4ff;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --body-background: #ffffff;
+    --body-color: #1e293b;
+    --heading-color: #0f172a;
+    --action-color: #0f6b63;
+    --muted: #475569;
+    --edge-color: #cbd5e1;
+    --panel: #f8fafc;
+    --panel-2: #f1f5f9;
+    --panel-3: #e2e8f0;
+  }
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --body-background: #ffffff;
+  --body-color: #1e293b;
+  --heading-color: #0f172a;
+  --action-color: #0f6b63;
+  --muted: #475569;
+  --edge-color: #cbd5e1;
+  --panel: #f8fafc;
+  --panel-2: #f1f5f9;
+  --panel-3: #e2e8f0;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 body {
@@ -105,7 +136,7 @@ main {
   max-width: 65rem;
   min-height: calc(100vh - 200px);
   padding: 25px 25px 50px;
-  background: #0e1718;
+  background: var(--panel);
   border: 1px solid var(--edge-color);
   box-shadow: none;
   border-radius: 6px;

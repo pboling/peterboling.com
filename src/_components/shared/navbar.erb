@@ -1,13 +1,40 @@
-<header>
-  <%= render "logos" %>
-</header>
+<% current_url = @resource&.relative_url.to_s %>
+<% is_home = current_url == "/" || current_url == "/index.html" %>
+<%
+  nav_items = [
+    { label: "Home", href: relative_url("/"), active: is_home },
+    { label: "About", href: relative_url("/about"), active: current_url.start_with?("/about") },
+    { label: "Tech Posts", href: relative_url("/posts"), active: current_url.start_with?("/posts") },
+    { label: "Projects", href: relative_url("/projects"), active: current_url.start_with?("/projects") },
+    { label: "Personal Blog", href: relative_url("/blog"), active: current_url.start_with?("/blog") },
+    { label: "Galtzo FLOSS", href: "https://galtzo.com", active: false }
+  ]
+%>
+<header class="galtzo-header" role="banner">
+  <div class="galtzo-header-inner galtzo-header-bar">
+    <div class="galtzo-header-brand-group">
+      <a class="galtzo-header-wordmark" href="<%= relative_url '/' %>" aria-label="Peter Boling home">
+        <span class="galtzo-header-mark" aria-hidden="true">GF</span>
+        <span class="galtzo-header-title">Galtzo FLOSS</span>
+      </a>
+      <nav class="galtzo-header-nav" aria-label="Primary navigation">
+        <% nav_items.each do |item| %>
+          <a
+            href="<%= item[:href] %>"
+            class="<%= item[:active] ? 'is-active' : '' %>"<% if item[:active] %> aria-current="page"<% end %>
+          ><%= item[:label] %></a>
+        <% end %>
+      </nav>
+    </div>
 
-<nav>
-  <ul>
-    <li><a href="<%= relative_url '/' %>">Home</a></li>
-    <li><a href="<%= relative_url '/about' %>">About</a></li>
-    <li><a href="<%= relative_url '/posts' %>">Tech Posts</a></li>
-    <li><a href="<%= relative_url '/projects' %>">Projects</a></li>
-    <li><a href="<%= relative_url '/blog' %>">Personal Blog</a></li>
-  </ul>
-</nav>
+    <div class="galtzo-header-theme-switch" role="group" aria-label="Color theme">
+      <button type="button" class="galtzo-header-theme-btn is-active" data-galtzo-theme-choice="system" aria-pressed="true">System</button>
+      <button type="button" class="galtzo-header-theme-btn" data-galtzo-theme-choice="light" aria-pressed="false">Light</button>
+      <button type="button" class="galtzo-header-theme-btn" data-galtzo-theme-choice="dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+
+  <% if is_home %>
+    <%= render "project_board" %>
+  <% end %>
+</header>
