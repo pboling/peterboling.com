@@ -1,13 +1,29 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="color-scheme" content="light dark" />
 <% resource_title = strip_html(strip_newlines(title)) %>
 <title><% if resource_title != "Index" %><%= resource_title %> | <%= metadata.title %><% else %><%= metadata.title %>: <%= metadata.tagline %><% end %></title>
 
 <meta name="description" content="<%= metadata.description %>" />
 <%= feed_meta %>
 
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("theme");
+      if (t === "light" || t === "dark") {
+        document.documentElement.setAttribute("data-theme", t);
+      }
+    } catch (e) {}
+  })();
+</script>
+
 <link rel="stylesheet" href="<%= asset_path :css %>" />
+<link rel="stylesheet" href="/assets/galtzo-header.css" />
+<link rel="stylesheet" href="/assets/flappy-board-neon.css" />
 <script src="<%= asset_path :js %>" defer></script>
+<script src="/assets/galtzo-header.js" defer></script>
+<script type="module" src="/assets/flappy-board.js"></script>
 <%# Only include live-reload in development %>
 <% if ENV["BRIDGETOWN_ENV"] == "development" %>
 <%= live_reload_dev_js %>
