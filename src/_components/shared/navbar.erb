@@ -12,11 +12,16 @@
 %>
 <header class="galtzo-header" role="banner">
   <div class="galtzo-header-inner galtzo-header-bar">
-    <div class="galtzo-header-brand-group">
-      <a class="galtzo-header-wordmark" href="<%= relative_url '/' %>" aria-label="Peter Boling home">
-        <span class="galtzo-header-mark" aria-hidden="true">GF</span>
-        <span class="galtzo-header-title">Galtzo FLOSS</span>
-      </a>
+    <a class="galtzo-header-wordmark" href="<%= relative_url '/' %>" aria-label="Peter Boling home">
+      <span class="galtzo-header-mark" aria-hidden="true">GF</span>
+      <span class="galtzo-header-title">Galtzo FLOSS</span>
+    </a>
+
+    <button type="button" class="galtzo-header-menu-toggle" aria-expanded="false" aria-controls="galtzo-header-menu" aria-label="Menu">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="galtzo-header-icon-open" d="M4 7h16M4 12h16M4 17h16"/><path class="galtzo-header-icon-close" d="M6 6l12 12M18 6L6 18"/></g></svg>
+    </button>
+
+    <div class="galtzo-header-menu" id="galtzo-header-menu">
       <nav class="galtzo-header-nav" aria-label="Primary navigation">
         <% nav_items.each do |item| %>
           <a
@@ -25,12 +30,12 @@
           ><%= item[:label] %></a>
         <% end %>
       </nav>
-    </div>
 
-    <div class="galtzo-header-theme-switch" role="group" aria-label="Color theme">
-      <button type="button" class="galtzo-header-theme-btn is-active" data-galtzo-theme-choice="system" aria-pressed="true">System</button>
-      <button type="button" class="galtzo-header-theme-btn" data-galtzo-theme-choice="light" aria-pressed="false">Light</button>
-      <button type="button" class="galtzo-header-theme-btn" data-galtzo-theme-choice="dark" aria-pressed="false">Dark</button>
+      <div class="galtzo-header-theme-switch" role="group" aria-label="Color theme">
+        <button type="button" class="galtzo-header-theme-btn is-active" data-galtzo-theme-choice="system" aria-pressed="true">System</button>
+        <button type="button" class="galtzo-header-theme-btn" data-galtzo-theme-choice="light" aria-pressed="false">Light</button>
+        <button type="button" class="galtzo-header-theme-btn" data-galtzo-theme-choice="dark" aria-pressed="false">Dark</button>
+      </div>
     </div>
   </div>
 
