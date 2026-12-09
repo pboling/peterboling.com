@@ -18,7 +18,7 @@ cp "$tmp/p/assets/profile/banner/banner.svg" src/cards/banner.svg
 # so this copy is refreshed with every sync instead of drifting.
 for f in projects.yml families.yml orgs.yml; do
   curl -fsSL "https://raw.githubusercontent.com/galtzo-floss/galtzo.com/main/src/_data/$f" -o "$tmp/$f"
-  ruby -ryaml -e 'abort("empty #{ARGV[0]}") if YAML.safe_load_file(ARGV[0], permitted_classes: [Date, Time], aliases: true).to_a.empty?' "$tmp/$f"
+  ruby -ryaml -rdate -e 'abort("empty #{ARGV[0]}") if YAML.safe_load_file(ARGV[0], permitted_classes: [Date, Time], aliases: true).to_a.empty?' "$tmp/$f"
   cp "$tmp/$f" "src/_data/$f"
 done
 echo "synced $(ruby -rjson -e 'puts JSON.parse(File.read("src/_data/cards.json"))["cards"].size') cards"
