@@ -7,6 +7,11 @@
     # Every stat row of a project shares its label, so only the value cells
     # flip until the next project comes up.
     seen = {}
+    # "SINCE" is the owner's own involvement (first commit), not the gem's
+    # first release, which for inherited projects predates them (e.g. os: 2009).
+    since_by_name = (site.data.projects || []).each_with_object({}) do |p, h|
+      h[p["name"].to_s] = p["first_commit_by_person_on"].to_s[0, 4] if p.is_a?(Hash) && p["first_commit_by_person_on"]
+    end
     projects = groups.flat_map do |g|
       Array(g["entries"]).filter_map do |e|
         name = e["name"].to_s
@@ -16,7 +21,8 @@
         stats = []
         stats << "#{e["downloads_human"]} DLS" if e["downloads_human"]
         stats << rank if e["position"]
-        stats << "SINCE #{e["first_release_date"].to_s[0, 4]}" if e["first_release_date"]
+        since = since_by_name[name] || e["first_release_date"].to_s[0, 4]
+        stats << "SINCE #{since}" unless since.to_s.empty?
         stats << e["role"].to_s if e["role"]
         href = e["href"].to_s
         { "name" => name, "href" => href.empty? ? nil : href, "stats" => stats }
