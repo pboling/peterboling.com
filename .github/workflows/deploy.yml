@@ -32,16 +32,10 @@ jobs:
 
       - name: Set up Ruby
         if: github.event_name != 'schedule' || steps.sync.outputs.changed == 'true'
-        uses: ruby/setup-ruby@v1
+        uses: appraisal-rb/setup-ruby-flash@v2
         with:
-          ruby-version: '4.0.9'
-
-      - name: Install Bundler and dependencies
-        if: github.event_name != 'schedule' || steps.sync.outputs.changed == 'true'
-        run: |
-          gem install bundler --no-document
-          bundle config set --local path 'vendor/bundle'
-          bundle install --jobs 4 --retry 3
+          ruby-version: 'ruby'
+          bundler-cache: true
 
       - name: Set up Node.js
         if: github.event_name != 'schedule' || steps.sync.outputs.changed == 'true'
