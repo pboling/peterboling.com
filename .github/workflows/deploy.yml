@@ -19,12 +19,6 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Ruby
-        if: github.event_name != 'schedule' || steps.sync.outputs.changed == 'true'
-        uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: '4.0.9'
-
       - name: Sync project cards from the GitHub profile
         id: sync
         run: |
@@ -35,6 +29,12 @@ jobs:
           echo "changed=true" >> "$GITHUB_OUTPUT"
           git commit -m "data: refresh project cards"
           for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
+
+      - name: Set up Ruby
+        if: github.event_name != 'schedule' || steps.sync.outputs.changed == 'true'
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '4.0.9'
 
       - name: Install Bundler and dependencies
         if: github.event_name != 'schedule' || steps.sync.outputs.changed == 'true'
